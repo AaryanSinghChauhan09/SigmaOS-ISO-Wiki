@@ -1,0 +1,12 @@
+[component]
+name = "sigmaos-iso-wiki"
+kind = "docs"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+id = "sigmaos-iso-wiki"
+description = "Wiki content repository for the SigmaOS ISO handbook."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
