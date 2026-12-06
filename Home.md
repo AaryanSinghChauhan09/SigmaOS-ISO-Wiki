@@ -180,6 +180,7 @@ The live session includes a pre-configured Hyprland desktop:
 - **[Security](Security.md)** — defaults, reporting, key lifecycle
 - **[Package Management](Package-Management.md)** — pacman, `repo.sigmaos`, AUR helpers
 - **[Hardware Matrix](Hardware.md)** — tested platforms and support claims
+- **[Changelog](Changelog.md)** — rolling-release notes and verified milestones
 
 ## Support status
 
