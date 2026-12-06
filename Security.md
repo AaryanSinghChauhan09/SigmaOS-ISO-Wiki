@@ -10,6 +10,10 @@
 | Printing | CUPS not enabled by default |
 | Telemetry | None — no phone-home or analytics |
 | MAC | AppArmor enforcement, auditd pre-installed, kernel hardening |
+| Clock sync | `systemd-timesyncd` enabled — required for TLS/update checks |
+| Local network | `avahi-daemon` enabled for `.local` mDNS resolution; disable if unneeded |
+| Log rotation | `logrotate.timer` enabled; weekly `sigmaos-paccache` keeps last 3 package versions |
+| OOM | `earlyoom` terminates the hungriest process before full-session OOM |
 
 ## Package & repo trust
 
