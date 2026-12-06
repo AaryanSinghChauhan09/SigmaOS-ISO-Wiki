@@ -17,7 +17,7 @@ tools — it does not fork or shadow Arch packages.
 
 ## Provenance
 
-Every rolling release ships `package-inventory.tsv` — all 180
+Every rolling release ships `package-inventory.tsv` — all 200
 `packages.x86_64` entries resolved against the live Arch repos at build
 time (name, repo, version, license, description; provides-aliases
 annotated). Download it from the release assets.
