@@ -87,6 +87,28 @@ qemu-system-x86_64 -m 4G -enable-kvm -cdrom out/*.iso
 # UEFI: add OVMF pflash drives and -boot d (see qemu_firmware_boot.sh)
 ```
 
+## Release artifacts & provenance
+
+Rolling builds publish split ISO parts (`*.iso.NN.part`, GitHub's 2 GiB
+asset limit) plus checksums. Reassemble with
+`scripts/reassemble-iso.sh <dir-or-iso-path>` from the repo.
+
+Each build also ships provenance assets:
+
+- `package-inventory.tsv` — every `packages.x86_64` entry resolved
+  against the live Arch repos at build time (name, version, license,
+  repository).
+- `build-metadata.txt` — source commit, build timestamp, workflow run,
+  and the UTC time the Arch repos were synced.
+- `*.sha256` / `*.parts.sha256` — checksums for the ISO and its parts.
+- `*.iso.sig` — detached GPG signature when the release signing key is
+  configured.
+
+**Reproducibility:** builds are *not* bit-for-bit reproducible today —
+Arch is a rolling distro and mirror/package state changes between
+builds. Provenance is provided via the metadata above instead of
+reproducible-build claims.
+
 ## Repository layout
 
 - `iso/archiso/` - archiso profile (packages, bootloader entries, airootfs)
