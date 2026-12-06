@@ -44,6 +44,13 @@ release assets — see `build-metadata.txt` and `package-inventory.tsv`.
 - Full `sigmaos-install` on blank disk → first boot → snapshot →
   rollback → marker verification (installer-e2e run 47632936384).
 
+### Build 2026.12.06 (rolling, commit f00108c)
+- First rolling ISO carrying `build-metadata.txt` (source commit, build
+  UTC, Arch repo sync UTC) alongside `package-inventory.tsv` (180
+  packages, 0 missing) — artifact provenance fully published.
+- Installer e2e extended with a `pacman -Syu` assertion on the
+  installed system (run 47647210597).
+
 ## [0.1.0] - 2026-12-02
 
 ### Added
