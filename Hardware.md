@@ -8,7 +8,7 @@ is tested (firmware mode, GPU, kernel, session, result).
 |---|---|---|---|---|
 | QEMU (TCG) | BIOS + UEFI | virtual | ISO boot → live Hyprland render | Pass (CI) |
 | QEMU (TCG) | UEFI | virtual | `sigmaos-install --dry-run` disk safety | Pass (CI) |
-| QEMU (TCG) | UEFI | virtual | Full install + first boot + snapshot rollback | Pending E2E |
+| QEMU (TCG) | UEFI | virtual | Full install + first boot + snapshot rollback | Pass (installer-e2e, 2026-12-06) |
 | Physical hardware | — | — | — | Untested — experimental until verified |
 
 ## Known-untested areas
