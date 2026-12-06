@@ -24,6 +24,14 @@ release assets — see `build-metadata.txt` and `package-inventory.tsv`.
   is configured).
 - Secure-Boot-signed ISO variant + `SigmaOS-SecureBoot-CA.crt` enrolment
   cert on rolling releases.
+- Desktop-distro parity pass: `earlyoom` (pre-OOM intervention),
+  weekly `sigmaos-paccache` timer (keeps last 3 package versions),
+  `systemd-timesyncd` (clock sync — previously absent), `logrotate.timer`,
+  `sof-firmware`, `plocate`, `fprintd`, `bolt`, `fwupd`, `avahi`+`nss-mdns`
+  (`.local` resolution), NM openvpn plugin, `modemmanager` (WWAN),
+  `lm_sensors`, `libappindicator-gtk3`, `baobab`, `gnome-disk-utility`,
+  `nvme-cli`, `inxi`, and hardware diagnostics (`pciutils`, `usbutils`,
+  `dmidecode`, `lsof`). Package manifest now at 200 entries.
 
 ### Fixed
 - `pacman-key --add` trust gap: sigmaos repo key is now lsign'd at ISO
@@ -37,6 +45,11 @@ release assets — see `build-metadata.txt` and `package-inventory.tsv`.
   notify-only.
 - Mirrorlist refreshed via reflector is now carried into installed
   systems; `[sigmaos]` repo block preserved on install.
+- pacstrap-time reflector call pinned to `--protocol https` and the
+  installed mirrorlist filtered to http(s) — fixes `pacman -Syu`
+  failing on `rsync://` mirrors (installer-e2e run 47647210597).
+- `networkmanager-wwan` removed (not an Arch package); WWAN comes via
+  `modemmanager`.
 - `HoldPkg`/`IgnorePkg` pins removed from shipped `pacman.conf`.
 
 ### Verified (QEMU, OVMF)
