@@ -90,9 +90,10 @@ qemu-system-x86_64 -m 4G -enable-kvm -cdrom out/*.iso
 ## Repository layout
 
 - `iso/archiso/` - archiso profile (packages, bootloader entries, airootfs)
-- `iso_root/` - installer root filesystem bits
-- `scripts/` - build, signing, reassembly, CI helpers
-- `installer/` - `sigmaos-install` implementation
+- `iso_root/` - legacy installer bits, not consumed by the build
+- `scripts/` - build, signing, reassembly, CI helpers, package inventory
+- `installer/` - experimental prototypes, quarantined (not shipped)
+- Canonical installer: `iso/archiso/airootfs/usr/local/bin/sigmaos-install`
 
 ## Compatibility matrix
 
@@ -101,7 +102,7 @@ qemu-system-x86_64 -m 4G -enable-kvm -cdrom out/*.iso
 | BIOS boot (SeaBIOS, syslinux) | Verified in QEMU |
 | UEFI boot (OVMF/EDK2, systemd-boot) | Verified in QEMU (2026.11.24+) |
 | `dd`-written USB | Supported (hybrid ISO) |
-| Secure Boot | Not supported - image is unsigned |
+| Secure Boot | `*-secureboot.iso` variant signed per build; enrol `SigmaOS-SecureBoot-CA.crt` once. Enforcement on real hardware untested |
 | NVIDIA GPUs | Experimental - untested |
 | aarch64 / ARM | Not supported (x86_64 only) |
 
@@ -112,8 +113,9 @@ qemu-system-x86_64 -m 4G -enable-kvm -cdrom out/*.iso
 - Full OS installation (`sigmaos-install --destructive`) is experimental;
   the dry-run and disk-safety paths are CI-tested, end-to-end install is
   not yet verified.
-- Snapshot/rollback features are not yet implemented end-to-end; do not
-  rely on them.
+- Snapshot/rollback is implemented (btrfs subvolumes + pacman hooks +
+  `sigmaos-snapshot`) and covered by the installer E2E test; treat as
+  best-effort until a full E2E run is published green.
 
 ## Recovery
 
@@ -130,10 +132,11 @@ qemu-system-x86_64 -m 4G -enable-kvm -cdrom out/*.iso
 SigmaOS includes security hardening beyond the baseline Arch Linux:
 
 - **AppArmor**: Enabled in enforcement mode by default
+- **Firewall**: `nftables` default-deny inbound (`/etc/nftables.conf`), enabled by `sigmaos-install` and in the live session
 - **Kernel hardening**: ASLR, ptrace restrictions, network hardening, unprivileged BPF disabled
 - **Audit logging**: `auditd` pre-installed for security event logging
-- **Automatic security updates**: Daily systemd timer with randomized delay
-- **Package signing**: Required repository signatures with `archlinux-keyring`
+- **Update checks**: Daily notify-only timer (`sigmaos-arch-update --check --notify`) — packages are never installed unattended; run `sigmaos-update` for full `pacman -Syu`
+- **Package signing**: Required repository signatures (`SigLevel = Required DatabaseOptional`) for Arch and `repo.sigmaos`
 - **Mirror ranking**: Automatic mirror ranking via `reflector` with weekly updates
 
 ## System recovery
@@ -170,12 +173,13 @@ The live session includes a pre-configured Hyprland desktop:
 - **Audio**: PipeWire, WirePlumber, Bluetooth support
 - **Media**: Screenshot/recording tools, display tools
 
-## Documentation
+## Wiki pages
 
-- **[Parity Matrix](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/blob/main/PARITY_MATRIX.md)**: Detailed comparison with Arch Linux and Omarchy
-- **[Supported Features](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/blob/main/SUPPORTED_FEATURES.md)**: Verified, partial, and experimental features
-- **[Plugin Marketplace Consolidation](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/blob/main/PLUGIN_MARKETPLACE_CONSOLIDATION.md)**: Marketplace architecture
-- **[Theme Consolidation](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/blob/main/THEME_CONSOLIDATION.md)**: Theme ecosystem architecture
+- **[Installation](Installation.md)** — flashing, live session, `sigmaos-install` options
+- **[Updates & Rollback](Updates-and-Rollback.md)** — full-upgrade policy, btrfs snapshots, recovery
+- **[Security](Security.md)** — defaults, reporting, key lifecycle
+- **[Package Management](Package-Management.md)** — pacman, `repo.sigmaos`, AUR helpers
+- **[Hardware Matrix](Hardware.md)** — tested platforms and support claims
 
 ## Support status
 
