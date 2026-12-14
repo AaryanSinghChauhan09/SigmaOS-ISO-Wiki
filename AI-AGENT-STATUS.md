@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ISO-Wiki
 - **Description:** Wiki content repository for the SigmaOS ISO handbook.
-- **Implementation:** No source files detected (meta/docs only)
-- **Language:** shell · **Maturity:** unknown
+- **Implementation:** Rust crate — 1 source file(s), ~23 LOC
+- **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (2026-12-08)
+- **Last commit:** chore: add standard SigmaOS files to SigmaOS-ISO-Wiki (2026-12-11)
 - **Working tree:** clean
 
 ## Connection status
