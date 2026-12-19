@@ -1,6 +1,6 @@
 ---
 name: sigmaos-iso-wiki-maintenance
-description: Maintain SigmaOS-ISO-Wiki (sigmaos): Wiki content repository for the SigmaOS ISO handbook.
+description: "Maintain SigmaOS-ISO-Wiki (sigmaos): Wiki content repository for the SigmaOS ISO handbook."
 ---
 
 # SigmaOS-ISO-Wiki Maintenance & Parity Skill
