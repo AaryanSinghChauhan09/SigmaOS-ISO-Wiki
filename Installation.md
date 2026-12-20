@@ -48,6 +48,27 @@ blank disk, serial-driven prompts, then boots the installed system).
 Physical-hardware installs are **experimental** until listed in the
 [Hardware Matrix](Hardware.md).
 
+## Debian edition install (trixie)
+
+The Debian live image uses Debian's own `debian-installer` (d-i), not
+`sigmaos-install`:
+
+1. Flash `sigmaos-debian-amd64.hybrid.iso` (from the
+   `sigmaos-debian-rolling` release parts) and boot it.
+2. Choose **Install** from the live boot menu to start d-i.
+3. The shipped preseed answers locale, keyboard, hostname (`sigmaos`),
+   guided-LVM partitioning on the whole disk, the trixie mirror, and
+   creates the `sigmaos` user — you are only prompted for the new
+   account password. Root stays locked; `sigmaos` uses `sudo`.
+4. Reboot when prompted. First boot on a system with the
+   `trixie-sigmaos` overlay configured runs
+   `sigmaos-debian-extras.service`, which installs `sigmaos-base`.
+
+Unattended install is covered by `scripts/ci/qemu_debian_install_e2e.sh`
+in CI (QEMU + preseed over user-mode networking, then boots the
+installed disk). The installer e2e exercises d-i end-to-end: preseed →
+partition/LVM → package install → GRUB → reboot → serial login.
+
 ## First boot
 
 - `sigmaos-doctor` (SUPER+/) runs a health check.
