@@ -22,6 +22,22 @@ Every rolling release ships `package-inventory.tsv` — all 200
 time (name, repo, version, license, description; provides-aliases
 annotated). Download it from the release assets.
 
+## Debian edition (trixie)
+
+On the Debian image the authority is **apt/dpkg**, not pacman:
+
+- **Debian archive:** trixie + updates/Backports-style components with
+  `non-free`/`non-free-firmware`/`contrib` enabled; `unattended-upgrades`
+  and `needrestart` ship in the image.
+- **`trixie-sigmaos` overlay:** a signed apt repository built by
+  `SigmaOS-pkgs-deb` (reprepro layout, suite `trixie-sigmaos`) carrying
+  `sigmaos-*` `.deb` packages. Enabled when the ISO is built with
+  `SIGMAOS_DEB_REPO_URL`; `sigmaos-debian-extras.service` installs
+  `sigmaos-base` on first boot once the source exists.
+- **Local `.deb` tooling:** `sigmaos-dpkg`, `sigmaos-reprepro`, and the
+  `sigmaos-apt-*` family (`apt`, `apt-get`, `apt-cache`, `apt-mark`,
+  `apt-ftparchive`, …) provide Debian-parity package management.
+
 ## AUR
 
 Helpers shipped: `sigma-aur`, `sigmaos-yay`, `sigmaos-aurutils`,
