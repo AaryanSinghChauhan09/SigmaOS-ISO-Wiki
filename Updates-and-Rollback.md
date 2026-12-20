@@ -34,6 +34,21 @@ the chosen recovery design — pacman transactions are bracketed by
 snapshots, **not** atomic A/B deployments; do not treat updates as
 atomic.
 
+## Debian edition (trixie)
+
+The Debian image follows Debian conventions instead:
+
+- **Full upgrades only:** `sudo apt update && sudo apt full-upgrade`
+  (the `sigmaos-apt-*` tools wrap apt/dpkg).
+- **`unattended-upgrades` is enabled** (`50sigmaos-unattended-upgrades`)
+  for security updates; `needrestart` handles service restarts.
+- **Overlay:** `trixie-sigmaos` is a normal apt suite — `apt policy
+  sigmaos-base` shows candidate versions once the source is configured.
+- **Rollback:** the Debian install uses guided LVM + ext4 (no btrfs
+  snapshot hooks like the Arch image). Recovery is via backups or
+  reinstall; `apt` keeps a local archive cache for downgrades
+  (`/var/cache/apt/archives`).
+
 ## Failure behavior
 
 - Interrupted download: pacman resumes next `-Syu`; no state change.

@@ -24,6 +24,10 @@
   which imports + lsigns the key and appends the `[sigmaos]` pacman.conf
   block. Lifecycle/rotation/revocation: see
   `docs/KEY-LIFECYCLE.md` in SigmaOS-repo.
+- Debian edition: `trixie`/`trixie-updates`/`trixie-backports` from
+  deb.debian.org plus the `trixie-sigmaos` suite from the signed
+  `SigmaOS-pkgs-deb` overlay (`APT::Get::AllowInsecureRepositories`
+  is not set — apt's standard signature verification applies).
 - ISO: sha256 checksums + split-part checksums on every release; detached
   GPG `*.iso.sig` when the release signing secret is configured;
   `*-secureboot.iso` variant signed for Secure Boot.
