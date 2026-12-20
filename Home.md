@@ -109,6 +109,25 @@ Arch is a rolling distro and mirror/package state changes between
 builds. Provenance is provided via the metadata above instead of
 reproducible-build claims.
 
+## Debian edition (trixie)
+
+SigmaOS also ships a **Debian 13 (trixie)** live image built with
+`live-build`, targeting the `trixie-sigmaos` apt overlay — the same
+desktop experience on a Debian userland instead of Arch.
+
+- **Build:** `scripts/build_debian_live.sh` (needs Docker or a
+  `debian:trixie-slim` host; `SIGMAOS_DEBIAN_SNAPSHOT` pins the archive
+  snapshot, `SIGMAOS_DEB_REPO_URL` adds the SigmaOS overlay suite).
+- **Output:** `sigmaos-debian-amd64.hybrid.iso`, published as split
+  parts on the `sigmaos-debian-rolling` release with checksums.
+- **Installer:** Debian `debian-installer` with a shipped preseed
+  (`iso/debian-live/config/includes.installer/preseed.cfg`) — guided
+  LVM, `sigmaos` user, trixie mirror. Unattended install is covered by
+  `scripts/ci/qemu_debian_install_e2e.sh` in CI.
+- **Verify:** `scripts/verify_debian_live_contents.sh`,
+  `scripts/verify_debian_installer_preseed.sh`,
+  `scripts/ci/qemu_debian_live_boot.sh`.
+
 ## Repository layout
 
 - `iso/archiso/` - archiso profile (packages, bootloader entries, airootfs)
