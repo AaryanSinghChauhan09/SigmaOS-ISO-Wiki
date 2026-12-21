@@ -32,7 +32,7 @@ sigmaos-install            # interactive, dry-run first by default
 sigmaos-install --dry-run  # show the plan, touch nothing
 ```
 
-The installer (`iso/archiso/airootfs/usr/local/bin/sigmaos-install` in the
+The installer (`SigmaOS-ISO/iso/archiso/airootfs/usr/local/bin/sigmaos-install` in the
 source tree) offers:
 
 - Disk selection with enumeration and safety checks (rejects mounted/
@@ -64,7 +64,7 @@ The Debian live image uses Debian's own `debian-installer` (d-i), not
    `trixie-sigmaos` overlay configured runs
    `sigmaos-debian-extras.service`, which installs `sigmaos-base`.
 
-Unattended install is covered by `scripts/ci/qemu_debian_install_e2e.sh`
+Unattended install is covered by `SigmaOS-ISO/scripts/ci/qemu_debian_install_e2e.sh`
 in CI (QEMU + preseed over user-mode networking, then boots the
 installed disk). The installer e2e exercises d-i end-to-end: preseed →
 partition/LVM → package install → GRUB → reboot → serial login.

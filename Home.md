@@ -91,7 +91,7 @@ qemu-system-x86_64 -m 4G -enable-kvm -cdrom out/*.iso
 
 Rolling builds publish split ISO parts (`*.iso.NN.part`, GitHub's 2 GiB
 asset limit) plus checksums. Reassemble with
-`scripts/reassemble-iso.sh <dir-or-iso-path>` from the repo.
+`SigmaOS-ISO/scripts/reassemble-iso.sh <dir-or-iso-path>` from the repo.
 
 Each build also ships provenance assets:
 
@@ -115,26 +115,26 @@ SigmaOS also ships a **Debian 13 (trixie)** live image built with
 `live-build`, targeting the `trixie-sigmaos` apt overlay — the same
 desktop experience on a Debian userland instead of Arch.
 
-- **Build:** `scripts/build_debian_live.sh` (needs Docker or a
+- **Build:** `SigmaOS-ISO/scripts/build_debian_live.sh` (needs Docker or a
   `debian:trixie-slim` host; `SIGMAOS_DEBIAN_SNAPSHOT` pins the archive
   snapshot, `SIGMAOS_DEB_REPO_URL` adds the SigmaOS overlay suite).
 - **Output:** `sigmaos-debian-amd64.hybrid.iso`, published as split
   parts on the `sigmaos-debian-rolling` release with checksums.
 - **Installer:** Debian `debian-installer` with a shipped preseed
-  (`iso/debian-live/config/includes.installer/preseed.cfg`) — guided
+  (`SigmaOS-ISO/iso/debian-live/config/includes.installer/preseed.cfg`) — guided
   LVM, `sigmaos` user, trixie mirror. Unattended install is covered by
-  `scripts/ci/qemu_debian_install_e2e.sh` in CI.
-- **Verify:** `scripts/verify_debian_live_contents.sh`,
-  `scripts/verify_debian_installer_preseed.sh`,
-  `scripts/ci/qemu_debian_live_boot.sh`.
+  `SigmaOS-ISO/scripts/ci/qemu_debian_install_e2e.sh` in CI.
+- **Verify:** `SigmaOS-ISO/scripts/verify_debian_live_contents.sh`,
+  `SigmaOS-ISO/scripts/verify_debian_installer_preseed.sh`,
+  `SigmaOS-ISO/scripts/ci/qemu_debian_live_boot.sh`.
 
 ## Repository layout
 
-- `iso/archiso/` - archiso profile (packages, bootloader entries, airootfs)
+- `SigmaOS-ISO/iso/archiso/` - archiso profile (packages, bootloader entries, airootfs)
 - `iso_root/` - legacy installer bits, not consumed by the build
-- `scripts/` - build, signing, reassembly, CI helpers, package inventory
+- `SigmaOS-ISO/scripts/` - build, signing, reassembly, CI helpers, package inventory
 - `installer/` - experimental prototypes, quarantined (not shipped)
-- Canonical installer: `iso/archiso/airootfs/usr/local/bin/sigmaos-install`
+- Canonical installer: `SigmaOS-ISO/iso/archiso/airootfs/usr/local/bin/sigmaos-install`
 
 ## Compatibility matrix
 
