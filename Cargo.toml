@@ -3,7 +3,7 @@ name = "sigmaos-iso-wiki"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-ISO-Wiki"
+description = "Wiki content repository for the SigmaOS ISO handbook."
 [[bin]]
 name = "sigmaos-iso-wiki"
 path = "src/main.rs"
