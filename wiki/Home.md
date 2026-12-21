@@ -4,7 +4,7 @@ Wiki content repository for the SigmaOS ISO handbook.
 
 ## Overview
 
-`SigmaOS-ISO-Wiki` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-ISO-Wiki` — Wiki content repository for the SigmaOS ISO handbook. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
