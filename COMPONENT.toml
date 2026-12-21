@@ -10,3 +10,6 @@ description = "Wiki content repository for the SigmaOS ISO handbook."
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
+
+[maturity]
+status = "implemented"
