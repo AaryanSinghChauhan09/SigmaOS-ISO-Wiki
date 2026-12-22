@@ -6,7 +6,7 @@ Wiki content repository for the SigmaOS ISO handbook.
 
 SigmaOS-ISO-Wiki is a SigmaOS component. **Kind:** docs · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-iso-wiki`
 
 **Depends on:** (none)
 
