@@ -1,10 +1,10 @@
 # SigmaOS-ISO-Wiki
 
 - **Description:** Wiki content repository for the SigmaOS ISO handbook.
-- **Kind:** docs
-- **Language:** Rust · **Maturity:** implemented
+- **Kind:** documentation
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-iso-wiki`
 
 ## Quick start
