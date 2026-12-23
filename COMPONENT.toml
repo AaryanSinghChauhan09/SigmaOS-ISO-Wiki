@@ -2,6 +2,7 @@
 name = "SigmaOS-ISO-Wiki"
 kind = "documentation"
 version = "0.1.0"
+language = "rust"
 license = "GPL-3.0-or-later"
 id = "sigmaos-iso-wiki"
 description = "Wiki content repository for the SigmaOS ISO handbook."
@@ -17,3 +18,4 @@ depends_on = []
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
