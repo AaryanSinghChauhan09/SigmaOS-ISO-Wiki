@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-iso-wiki"
-kind = "docs"
+kind = "documentation"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
 id = "sigmaos-iso-wiki"
@@ -16,4 +16,4 @@ provides = ["sigmaos-iso-wiki"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
